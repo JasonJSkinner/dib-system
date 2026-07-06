@@ -1,0 +1,12 @@
+{
+  "current_version": "2.1.2",
+  "parent_version": "2.1.1",
+  "updated_at": "public-release",
+  "change_summary": "v2.1.1 -> v2.1.2: adds immutable versions/vNNN.md snapshots for DIB.md-mutating ops and adds REFRESH.md compaction-recovery sidecar. The snapshot writer is lib/dib_version_snapshots.py (apply_versioned_edit entrypoint). No authoring doctrine, lifecycle-op structure, or gate-hygiene mechanic changed.",
+  "archive_path": "not shipped in public release",
+  "skill_entrypoint": "SKILL.md",
+  "breaking": false,
+  "migration_note": "Additive. All v2.1.1 content stands verbatim. DIB.md-mutating ops now carry the immutable-snapshot contract; existing DIBs without a versions/ snapshot are not retroactively invalid — the contract applies on the next op that mutates DIB.md.",
+  "release_note": "v2.1.2 public release metadata.",
+  "content_hash_sha256": "4004ba15e3747a28ca35f1360ede3d07c395b54b272be4b08b9204927cbaf99d"
+}

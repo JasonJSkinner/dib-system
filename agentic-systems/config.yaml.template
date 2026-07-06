@@ -1,0 +1,54 @@
+# ~/.agentic-systems/config.yaml — per-machine config override (TEMPLATE)
+#
+# Copy this file to ~/.agentic-systems/config.yaml (or wherever
+# $AGENTIC_SYSTEMS_CONFIG points) and edit to override paths per-machine.
+# install.sh will NOT overwrite an existing config.yaml — only places the
+# template alongside.
+#
+# Resolution chain:
+#   override (programmatic) > environment variable > this config file > compiled default
+#
+# This file is OPTIONAL. Defaults work for the typical single-user macOS/Linux
+# install. Edit only when you need per-machine customization (multi-machine
+# continuity, alternative install bases, sandbox / CI environments).
+#
+# Variable set:
+
+# agentic_systems_home: Doctrine + gates + lib + canonical skill sources root.
+# Default: ~/.agentic-systems
+agentic_systems_home: ~/.agentic-systems
+
+# agentic_systems_config: This very file's path (chicken-and-egg; bootstrap-rule applies).
+# Default: $AGENTIC_SYSTEMS_HOME/config.yaml
+# agentic_systems_config: ~/.agentic-systems/config.yaml
+
+# agentic_systems_skills_source: Canonical skill sources (pre-publish).
+# Default: $AGENTIC_SYSTEMS_HOME/skills
+# agentic_systems_skills_source: ~/.agentic-systems/skills
+
+# claude_skills_install: Provider install target (Claude).
+# Default: ~/.claude/skills
+# claude_skills_install: ~/.claude/skills
+
+# codex_skills_install: Provider install target (Codex).
+# Default: ~/.codex/skills
+# codex_skills_install: ~/.codex/skills
+
+# gemini_skills_install: Provider install target (Gemini). Install only if
+# Gemini support is real on this machine.
+# Default: ~/.gemini/skills
+# gemini_skills_install: ~/.gemini/skills
+
+# dib_trees: Comma-separated absolute paths to known DIB tree roots, used by
+# heal-dib-gate-block and other batch operations.
+# Default: empty
+# dib_trees: "~/projects/example,~/work/Documentation/Agents/DIBs"
+
+# ─── Multi-profile support (reserved for future use) ───
+# profiles:
+#   ci:
+#     agentic_systems_home: /var/lib/agentic-systems
+#     claude_skills_install: /opt/claude/skills
+#   sandbox:
+#     agentic_systems_home: /tmp/agentic-systems-home
+#     dib_trees: ""

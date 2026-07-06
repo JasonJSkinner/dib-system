@@ -1,0 +1,209 @@
+# ~/.agentic-systems/forests.yaml
+#
+# Forest/scope registry. Optional Level 3 infrastructure.
+#
+# This file is OPTIONAL. If absent:
+#   - scope_attached: (T3 ambient authority) is empty
+#   - @<scope>/... aliases are opaque human-readable labels (WARN at most, never FAIL)
+#   - DIBs operating at Levels 0-2 remain fully valid
+#   - Cross-tree precedence direction is undeclared; cross-tree refs trigger
+#     escalation, NOT filesystem-implicit-ordering fallback
+#
+# This file is LIGHTWEIGHT YAML — config, not intent. It carries NO DIB
+# frontmatter / Quality Bar / Lineage Block / role block.
+#
+# Schema: forests.v4
+#
+# ─── paths.py ↔ forests.yaml boundary ───
+# paths.py owns PHYSICAL path discovery:
+#   - resolves AGENTIC_SYSTEMS_HOME (env → user-config → compiled default)
+#   - from it locates this file
+#   - locates provider install targets, skill sources, gate doctrine path
+# forests.yaml (this file) owns SEMANTIC authority resolution:
+#   - aliases (@<scope>/...)
+#   - tree roots + registered: status
+#   - scope attachments + activation + rank
+#   - provider scheme registry
+# The two layers MUST NOT be collapsed. paths.py MUST NOT bake in alias
+# semantics; forests.yaml MUST NOT carry env-var-override logic.
+#
+# ─── Constitutional events ───
+# A PRECEDENCE-CHANGING edit is constitutional and requires explicit
+# just-in-time human approval, surfaced loudly. Constitutional edits include:
+#   - Reordering authority_cascade:
+#   - Re-pointing an aliases: target
+#   - Changing a scope_attached: ref/activation/rank affecting an in-scope chain
+#   - Flipping a tree's registered: flag
+# Purely ADDITIVE edits (leaf adds, new aliases that change no existing
+# precedence, new providers schemes, cosmetic metadata) are NOT constitutional.
+# When in doubt — if an edit COULD change which constraint outranks another
+# for some in-scope artifact — treat it as constitutional.
+
+# ═══════════════════════════════════════════════════════════════════════
+# schema_version: — registry schema contract (canonical, top-level)
+# ═══════════════════════════════════════════════════════════════════════
+# Declares which forests.yaml schema this registry conforms to. `forests.v4`
+# is the current schema. FM 67 validates this field:
+#   - valid `trees:` block but no `schema_version:` → legacy (pre-versioning)
+#     registry → WARN + heal-nudge (sound; just add the stamp), never a hard fail
+#   - deprecated value → WARN + backward-compat read + migration nudge
+#   - unrecognized value → WARN (FAIL_HARD only in strict / canonization)
+# This top-level field is the CANONICAL, machine-checked schema contract.
+# `metadata.schema:` below is RETAINED as a cosmetic human-readable echo only
+# (the metadata: block is explicitly non-authoritative).
+schema_version: forests.v4
+
+# ═══════════════════════════════════════════════════════════════════════
+# trees: — the registered DIB tree roots
+# ═══════════════════════════════════════════════════════════════════════
+# Each entry maps a TREE NAME to { root: <path>, registered: <bool>, metadata: {...} }.
+#
+# - <name> — lowercase, hyphen-separated, unique. Doubles as alias (@<name>/...).
+# - root — canonical path to a *collection folder* of .dib/s (preferred). MAY
+#   point at a single .dib/ folder if intentionally standalone — WARN by default,
+#   INFO when metadata.rationale is present.
+# - registered: true — marks the root as a REGISTERED DIB TREE ROOT, the unit
+#   that drives managed-gate placement AND that a raw nested .dib/ can be
+#   PROMOTED to after drag/drop / export / extraction.
+# - Backward-compat: a v3-style entry `name: <path>` (no sub-keys) is read as
+#   { root: <path>, registered: true }.
+trees:
+  organization:
+    root: ~/.agentic-systems/dibs/organization/
+    registered: true
+    metadata:
+      description: "Organization-scope DIBs — the highest-authority tree by default cascade"
+      owner: "platform-team"
+  project:
+    root: <project-root>/Documentation/Agents/DIBs/
+    registered: true
+    metadata:
+      description: "Project-scope DIBs — resolved relative to the active project root via paths.py"
+      note: "<project-root> is a paths.py placeholder resolved by lib/paths.py via PROJECT_ROOT or the current directory"
+  user:
+    root: ~/.agentic-systems/dibs/user/
+    registered: true
+    metadata:
+      description: "User-scope DIBs — user preferences and personal standards"
+      owner: "user"
+
+# ═══════════════════════════════════════════════════════════════════════
+# authority_cascade: — cross-tree precedence (RETAINED from v3, unchanged)
+# ═══════════════════════════════════════════════════════════════════════
+# Highest authority at TOP. Each entry outranks every entry below it.
+# A nested sub-list = co-equal/lateral trees; conflicts ALWAYS escalate.
+#
+# Rules:
+#   - Every name MUST be declared in trees: above (or in a lateral sub-list).
+#   - Every name in trees: MUST appear somewhere in authority_cascade:
+#   - MUST be acyclic; no name appears more than once at any level.
+#   - Conflict resolution is modulated by constraint strength (hard / strong /
+#     soft): soft-preference conflicts resolve toward the more
+#     local tree; hard-constraint conflicts follow the declared cascade.
+#
+# This is the DEFAULT (typical organization) cascade. Adjust per organizational
+# shape:
+#   - Solo developer (user-sovereign): user → project → organization
+#   - Subsidiary fitting into parent project: parent-org → parent-project → ...
+#   - Multi-org with lateral partners: [org-a, org-b] → shared-project → user
+authority_cascade:
+  - organization   # highest authority — outranked by nothing
+  - project        # outranked by organization
+  - user           # lowest authority — outranked by everything above
+
+# ═══════════════════════════════════════════════════════════════════════
+# aliases: — @<scope>/ short-form prefixes → resolution targets
+# ═══════════════════════════════════════════════════════════════════════
+# Used in:
+#   - DIB-header `Governing DIBs:` entries (T2 citations)
+#   - `Authored against:` / `Last aligned against:` provenance-freeze refs
+#   - DR governing-artifact citations
+#
+# Unresolved-alias behavior at Levels 0-2: WARN (opaque human-readable label),
+# NEVER FAIL. FAIL only when strict / canonization mode requires resolved status.
+#
+# A tree name (above) auto-acts as an alias via its root: — these explicit
+# entries are for scopes that are not themselves registered trees, e.g.
+# @global/ pointing at the PARENT directory of several trees.
+aliases:
+  "@global/": ~/.agentic-systems/dibs/
+  # @organization/ and @project/ are intentionally NOT listed — `organization`
+  # and `project` are registered trees above and AUTO-ALIAS via their root:
+  # `@global/` IS listed because no tree named `global` exists; it points at
+  # the PARENT directory of several trees, which is why an explicit alias entry
+  # is needed.
+  #
+  # An explicit `@organization/` entry duplicating trees.organization's auto-alias
+  # (same target) is redundant; if its target ever DIFFERED from trees.organization.root
+  # it would be the silent semantic fork FM 68 flags.
+
+# ═══════════════════════════════════════════════════════════════════════
+# scope_attached: — T3 ambient-authority attachments
+# ═══════════════════════════════════════════════════════════════════════
+# Each entry: {scope, applies_to, ref, activation, rank?}
+# T3 ambient authorities ACTIVATE authorities in their native forest position;
+# they do NOT re-parent them. The activation overlay is query-time.
+#
+# activation:
+#   - always: universal / hard-constraint; unconditionally active for every
+#     evaluation whose scope matches applies_to, regardless of relevance provider.
+#   - ambient_relevant (default): relevance-selected by the installed relevance
+#     provider (Level 4). When no provider installed (provider: none), these
+#     ambient_relevant entries are NOT auto-selected; only `always` ones are.
+#
+# Commented-out template entries exercise both activation modes. Uncomment and
+# edit as real ambient attachments emerge.
+scope_attached: []
+# scope_attached:
+#   - scope: organization
+#     applies_to: "*"                                       # every project under this forest
+#     ref: "@organization/Good-Development-Principles"
+#     activation: always                                    # hard, universal
+#     rank: global_default
+#   - scope: project
+#     applies_to: "example-project"                         # only this project
+#     ref: "Example Project Governing DIB"
+#     activation: ambient_relevant                          # relevance-selected when provider installed
+#     rank: project_local
+
+# ═══════════════════════════════════════════════════════════════════════
+# providers: — URI scheme registry
+# ═══════════════════════════════════════════════════════════════════════
+# Known schemes resolve through installed provider adapters. Unknown schemes
+# WARN (not FAIL) unless strict/canonization mode requires resolved status.
+#
+# IDENTITY RULE: absolute local filesystem paths are NOT a valid identity for
+# deferral or governing refs. Sandboxed mirrors and worktrees break absolute
+# paths. Use stable IDs + provider/project context.
+providers:
+  deferrals:
+    # Canonical deferral scheme set
+    schemes:
+      - "deferrals://"   # internal /deferrals skill
+      - "github://"      # GitHub Issues
+      - "linear://"      # Linear
+      - "file://"        # plain markdown file
+      - "manual://"      # manual note / future-work tag
+  governance:
+    # Schemes the aliases: map provides resolution targets for
+    schemes:
+      - "@global/"
+      - "@organization/"
+      - "@project/"
+  # relevance:                                              # OPTIONAL slot
+  #   provider: none
+  #   adapter: null
+
+# ═══════════════════════════════════════════════════════════════════════
+# metadata: — cosmetic, non-authoritative
+# ═══════════════════════════════════════════════════════════════════════
+metadata:
+  forest: "default forest"
+  schema: "forests.v4"
+  last_modified: null
+  authored_by: "agentic-systems release"
+  note: |
+    This release ships this default cascade. Solo-developer / subsidiary /
+    multi-org variants are supported by editing the registry. End-users adjust
+    per their organizational shape; precedence-changing edits are constitutional
+    events requiring explicit human approval.

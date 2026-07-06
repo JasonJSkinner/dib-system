@@ -1,0 +1,30 @@
+# DIB frontmatter envelope template
+#
+# Used by /dib create when materializing a new folderized DIB. The
+# `dib_schema: dib.v1` line is unconditional: tool-created folderized DIBs MUST
+# include it.
+#
+# Position of `dib_schema:` is conventional, not load-bearing.
+# FM 61 validators check `dib_schema:` marker PRESENCE (not line position);
+# value-validation is consumer-side / out of FM 61 scope.
+#
+# Substitution at `/dib create` time:
+#   <DIB_ID>       — the DIB identifier (slug; folder-name carries identity)
+#   <DIB_TYPE>     — DIB type (e.g., "dib", "system-dib", "project-dib")
+#   <DIB_TITLE>    — human-readable title
+#   <DIB_VERSION>  — initial version (default "v001")
+#   <DIB_STATUS>   — initial status (default "draft")
+
+---
+id: <DIB_ID>
+type: <DIB_TYPE>
+title: <DIB_TITLE>
+version: <DIB_VERSION>
+status: <DIB_STATUS>
+dib_schema: dib.v1
+---
+
+# <DIB_TITLE>
+
+<!-- DIB body begins here. The role-block / intent sections per the v2.0
+authoring doctrine (see ~/.agentic-systems/skills/dib/SKILL.md) go below. -->
