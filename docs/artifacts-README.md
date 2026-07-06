@@ -1,6 +1,6 @@
 # `artifacts/` — the design law (DIBs + companion specs)
 
-`artifacts/` holds the **governing law** of the DIB system: the Design Intent Briefs (DIBs) that say *what good looks like*, and the companion specs that turn that intent into binding architecture contracts. Everything downstream — every synthesized spec, every line of substrate — answers to what is written here.
+`artifacts/` holds the **governing law** of the DIB system: the Durable Intent Briefs (DIBs) that say *what good looks like*, and the companion specs that turn that intent into binding architecture contracts. Everything downstream — every synthesized spec, every line of substrate — answers to what is written here.
 
 This is one of three **authoring-chain** entrypoints (law → synthesis → implementation); `auto-evals-intro.md` is the fourth, covering the parallel verification arm. The release **describes** this corpus and ships representative law rather than every internal revision — you can understand the layer's role without the full version history present.
 

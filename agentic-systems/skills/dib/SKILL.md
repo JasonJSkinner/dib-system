@@ -1,16 +1,16 @@
 ---
 name: DIB
 version: "2.1.2"
-description: "Create a Design Intent Brief (DIB): a human-authored document that bridges design intent into agent-executable governance. DIBs define what good looks like, capture governing principles and tradeoffs, establish evaluation dimensions, and specify behavioral contracts at a scope-appropriate level of abstraction. Use when the user invokes /DIB, asks for a Design Intent Brief, or needs to define the quality bar and intent for an artifact, workflow, or system. Supports greenfield and iteration modes. Do not use for internal implementation plans, task decomposition, or execution sequencing — those are specs, not DIBs. v2.1 adds lifecycle ops (create / move / rename / edit / adopt / register / validate / repair) with workflow-embedded gate hygiene + a lazy-loaded gate-cleanup sub-command; v2.1.2 adds immutable versions/vNNN.md snapshots for DIB.md-mutating ops."
+description: "Create a Durable Intent Brief (DIB): a human-authored document that bridges design intent into agent-executable governance. DIBs define what good looks like, capture governing principles and tradeoffs, establish evaluation dimensions, and specify behavioral contracts at a scope-appropriate level of abstraction. Use when the user invokes /DIB, asks for a Durable Intent Brief, or needs to define the quality bar and intent for an artifact, workflow, or system. Supports greenfield and iteration modes. Do not use for internal implementation plans, task decomposition, or execution sequencing — those are specs, not DIBs. v2.1 adds lifecycle ops (create / move / rename / edit / adopt / register / validate / repair) with workflow-embedded gate hygiene + a lazy-loaded gate-cleanup sub-command; v2.1.2 adds immutable versions/vNNN.md snapshots for DIB.md-mutating ops."
 ---
 
 > **Terminology note:** "PRB" / "Phase Review Brief" referenced in this skill is the same as "PCB" / "Phase Contract Brief". When writing new prose, prefer "PCB (formerly PRB)" at first reference and "PCB" thereafter.
 
 > **v2.1 note:** v2.1 is **additive** over v2.0 — the four-consumer model, scope-appropriate specificity, governing/operational/capsule content distinction, hierarchy/inheritance framing, the section skeleton, and the pattern library are unchanged. v2.1 adds DIB-tree gate hygiene to the skill: a workflow-embedded sub-step in eight lifecycle operations + a lazy-loaded `gate-cleanup` sub-command. The authoring doctrine below stands unchanged; the lifecycle-operations section near the end of this file is the new surface.
 
-# Design Intent Brief (DIB)
+# Durable Intent Brief (DIB)
 
-A Design Intent Brief is a human-authored document that declares what a design is *for*, what *good* looks like, and the governing principles, tradeoffs, and evaluation dimensions that shape it. It is the primary bridge between human design intent and machine-executable work: a durable artifact that humans author and approve, and that implementer agents, validator agents, and evaluation systems consume as governing law.
+A Durable Intent Brief is a human-authored document that declares what a design is *for*, what *good* looks like, and the governing principles, tradeoffs, and evaluation dimensions that shape it. It is the primary bridge between human design intent and machine-executable work: a durable artifact that humans author and approve, and that implementer agents, validator agents, and evaluation systems consume as governing law.
 
 DIBs are written upstream of implementation. They do not describe how a system is built — they describe what it must honor. That framing is what lets a DIB survive architectural change: the principles, tradeoffs, and behavioral contracts it defines remain true even as the code that implements them is rewritten.
 
@@ -103,7 +103,7 @@ Write a DIB as a standalone Markdown document with the following structure. Requ
 ### Required sections
 
 ```markdown
-# Design Intent Brief: <Title>
+# Durable Intent Brief: <Title>
 
 | Field | Value |
 | --- | --- |
@@ -157,7 +157,7 @@ Advanced patterns (calibration exemplars, behavioral hard failures, enforceabili
 The following is a compact illustrative DIB for a neutral domain. It demonstrates the required skeleton at a small scope. Real DIBs vary considerably in length depending on what they govern.
 
 ```markdown
-# Design Intent Brief: CLI Error Output Convention
+# Durable Intent Brief: CLI Error Output Convention
 
 | Field | Value |
 | --- | --- |
@@ -437,7 +437,7 @@ canonical intent entrypoint. A folderized `DIB.md` has two parts:
    folderized DIB; `/dib create` always sets it) plus the
    identity / lifecycle fields (`id`, `type`, `title`, `version`, `status`). The
    envelope is metadata, not governing prose.
-2. **Body** — the DIB document proper: the `# Design Intent Brief: <Title>`
+2. **Body** — the DIB document proper: the `# Durable Intent Brief: <Title>`
    heading, the `Field | Value` table, and the section skeleton from §Format
    above. The body is what humans author and downstream consumers read as law.
    A flat (non-folderized) DIB is the body alone; folderization adds the

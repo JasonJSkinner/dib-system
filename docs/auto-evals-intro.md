@@ -23,7 +23,7 @@ When governing documents disagree, a later layer yields to an earlier one:
 
 | Layer | Role | Authority |
 |---|---|---|
-| **DIB** — Design Intent Brief | Defines what good looks like. | **Highest** |
+| **DIB** — Durable Intent Brief | Defines what good looks like. | **Highest** |
 | **Phase Contract Brief** | Translates DIB intent into a review-grade phase contract. | Overrides specs; defers to DIBs. |
 | **Spec** | Per-phase implementation spec. Concrete but the least authoritative. | **Lowest** |
 

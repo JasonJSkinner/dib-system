@@ -32,7 +32,7 @@ The authoring arm makes the artifact increasingly concrete. The verification arm
 
 ### 1. DIB — the statement of intent
 
-A **Design Intent Brief** is a human-authored, human-approved document that declares what a design is *for*, what *good* looks like, and the principles, tradeoffs, and behavioral contracts everything downstream reads as law. It says what must be true, not how to build it — which is what lets it survive architectural change while the code beneath it is rewritten.
+A **Durable Intent Brief** is a human-authored, human-approved document that declares what a design is *for*, what *good* looks like, and the principles, tradeoffs, and behavioral contracts everything downstream reads as law. It says what must be true, not how to build it — which is what lets it survive architectural change while the code beneath it is rewritten.
 
 A DIB serves four readers at once — a human who needs the canonical account of what the scope is for, implementer agents who need principles to reason from and contracts to satisfy, validator agents who compare the built system to it clause by clause, and evaluation systems that derive stress scenarios from the intent — so every load-bearing statement should be simultaneously human-legible, implementer-actionable, validator-traceable, and evaluator-testable. DIBs stack: a cross-cutting root DIB can govern narrower child DIBs, which can govern leaf DIBs; a child may specialize a parent's intent but never quietly violate it.
 

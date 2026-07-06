@@ -1,6 +1,6 @@
-# Design Intent Brief (DIB)
+# Durable Intent Brief (DIB)
 
-A Design Intent Brief is a human-authored document that declares what a design is *for*, what *good* looks like, and the governing principles, tradeoffs, and evaluation dimensions that shape it. It is the primary bridge between human design intent and machine-executable work: a durable artifact that humans author and approve, and that implementer agents, validator agents, and evaluation systems consume as governing law.
+A Durable Intent Brief is a human-authored document that declares what a design is *for*, what *good* looks like, and the governing principles, tradeoffs, and evaluation dimensions that shape it. It is the primary bridge between human design intent and machine-executable work: a durable artifact that humans author and approve, and that implementer agents, validator agents, and evaluation systems consume as governing law.
 
 DIBs are written upstream of implementation. They do not describe how a system is built — they describe what it must honor. That framing is what lets a DIB survive architectural change: the principles, tradeoffs, and behavioral contracts it defines remain true even as the code that implements them is rewritten.
 
@@ -88,7 +88,7 @@ Write a DIB as a standalone Markdown document with the following structure. Requ
 ### Required sections
 
 ```markdown
-# Design Intent Brief: <Title>
+# Durable Intent Brief: <Title>
 
 | Field | Value |
 | --- | --- |
@@ -164,7 +164,7 @@ State the absence of any governing DIB explicitly with `Governing DIBs: none`. A
 The following is a compact illustrative DIB for a neutral domain. It demonstrates the required skeleton at a small scope. Real DIBs vary considerably in length depending on what they govern.
 
 ```markdown
-# Design Intent Brief: CLI Error Output Convention
+# Durable Intent Brief: CLI Error Output Convention
 
 | Field | Value |
 | --- | --- |

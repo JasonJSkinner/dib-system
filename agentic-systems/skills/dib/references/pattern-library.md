@@ -718,7 +718,7 @@ When to use: readers unfamiliar with DIBs are likely to expect a spec; the frami
 Example:
 
 ```markdown
-> This is a Design Intent Brief. It defines what good looks like and the
+> This is a Durable Intent Brief. It defines what good looks like and the
 > governing principles for this system. It is intentionally outcome-oriented
 > rather than a byte-for-byte implementation spec.
 ```

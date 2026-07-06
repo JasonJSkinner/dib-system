@@ -8,5 +8,5 @@
   "breaking": false,
   "migration_note": "Additive. All v2.1.1 content stands verbatim. DIB.md-mutating ops now carry the immutable-snapshot contract; existing DIBs without a versions/ snapshot are not retroactively invalid — the contract applies on the next op that mutates DIB.md.",
   "release_note": "v2.1.2 public release metadata.",
-  "content_hash_sha256": "4004ba15e3747a28ca35f1360ede3d07c395b54b272be4b08b9204927cbaf99d"
+  "content_hash_sha256": "3e561a0cf3d71ec36fd6b7c0e1eef122f691b33e1ff46012db6833903369a4ab"
 }
